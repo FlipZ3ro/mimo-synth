@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mimo-synth"
+version = "0.1.0"
+description = "Synthetic training-data pipeline powered by Xiaomi MiMo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MiMo-Synth contributors" }]
+keywords = ["llm", "synthetic-data", "mimo", "huggingface", "post-training"]
+dependencies = [
+    "openai>=1.30",
+    "pydantic>=2.6",
+    "rich>=13.7",
+    "tenacity>=8.2",
+    "python-dotenv>=1.0",
+    "datasets>=2.18",
+    "pyarrow>=15.0",
+    "datasketch>=1.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+mimo-synth = "mimo_synth.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

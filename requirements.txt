@@ -1,0 +1,8 @@
+openai>=1.30
+pydantic>=2.6
+rich>=13.7
+tenacity>=8.2
+python-dotenv>=1.0
+datasets>=2.18
+pyarrow>=15.0
+datasketch>=1.6

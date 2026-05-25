@@ -1,0 +1,44 @@
+# Xiaomi MiMo 100T application data — MiMo-Synth project.
+# All submitted content is in ENGLISH.
+
+email: xrapz1767@gmail.com
+
+# Field 02 — AI dev/Agent tools
+tools:
+  - Claude Code
+  - Cursor
+  - Cline
+
+# Field 03 — model series used
+models:
+  - Claude 系列
+  - GPT 系列
+  - MiMo 系列
+
+# Field 04 — project description (target <= 1200 chars)
+project_description: |
+  MiMo-Synth is an open-source synthetic training-data pipeline powered by
+  Xiaomi MiMo. Repository: github.com/FlipZ3ro/mimo-synth.
+
+  Pain point: post-training pipelines are bottlenecked by data, not compute.
+  Most synthetic-data tooling is closed, single-model, and lacks the verifier
+  layer needed to ship a clean release. MiMo-Synth fills the gap with a
+  production-grade open generator-verifier loop.
+
+  Core logic flow — multi-agent collaboration via two-tier model routing:
+  (1) Generator: mimo-v2.5 produces samples at scale with response_format
+  JSON (instruction, code, or conversational schema).
+  (2) Verifier: mimo-v2.5-pro scores each sample 1-5 using a strict rubric;
+  long chain-of-thought judges factual accuracy and reasoning quality.
+  (3) Filter + MinHash LSH dedupe; threshold defaults to keep score >= 4.
+  (4) Exporter: stream JSONL -> Arrow -> HuggingFace Hub publish.
+
+  Token plan: ~14M tokens per 10K-sample run, ~1.4B per 1M-sample release.
+  Target outputs: 3 open datasets (instruct, code, conversation) on
+  HuggingFace by week 8. Solo maintainer, open to collaborators. Daily
+  tools: Claude Code, Cursor, Cline.
+
+github_or_demo_url: https://github.com/FlipZ3ro/mimo-synth
+
+# Field 06 — file upload (filled later from apply/proof/)
+upload_files: []
